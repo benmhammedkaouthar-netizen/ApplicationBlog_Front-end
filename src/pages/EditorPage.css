@@ -1,0 +1,32 @@
+.editor-page { padding: 40px 0 72px; }
+.editor-state { text-align: center; padding: 80px; color: var(--ink3); }
+.editor-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.editor-title { font-size: 1.5rem; font-weight: 800; color: var(--ink); }
+.editor-cancel { background: none; border: 1px solid var(--border); color: var(--ink2); padding: 8px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; }
+.editor-cancel:hover { border-color: var(--ink); }
+.editor-error { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 10px 14px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 16px; }
+
+.editor-form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.8rem; font-weight: 700; color: var(--ink2); }
+.field input, .field textarea {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--accent); }
+.field textarea { resize: vertical; line-height: 1.6; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
+
+.editor-actions { display: flex; justify-content: flex-end; padding-top: 8px; }
+.editor-submit { background: var(--accent); color: #fff; border: none; padding: 12px 28px; border-radius: 6px; font-weight: 800; font-size: 0.9rem; transition: background 0.15s; }
+.editor-submit:hover:not(:disabled) { background: var(--accent-h); }
+.editor-submit:disabled { opacity: 0.6; cursor: not-allowed; }

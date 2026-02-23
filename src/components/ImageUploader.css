@@ -1,0 +1,67 @@
+.uploader { display: flex; flex-direction: column; gap: 8px; }
+
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: border-color 0.15s, background 0.15s;
+}
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: var(--accent);
+  background: #eff6ff;
+}
+.drop-zone.has-img { min-height: 220px; }
+
+.drop-placeholder { text-align: center; padding: 24px; }
+.drop-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+.drop-placeholder p { font-size: 0.9rem; color: var(--ink2); margin-bottom: 4px; }
+.drop-sub { font-size: 0.82rem !important; color: var(--ink3) !important; }
+.drop-browse { color: var(--accent); font-weight: 700; }
+.drop-hint { font-size: 0.75rem !important; color: var(--ink3) !important; margin-top: 8px !important; }
+
+.drop-preview { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.drop-zone:hover .drop-overlay { opacity: 1; }
+
+.up-spinner-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--ink3); }
+.up-spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.up-error { font-size: 0.8rem; color: #dc2626; }
+.up-remove {
+  background: none;
+  border: none;
+  font-size: 0.78rem;
+  color: var(--ink3);
+  padding: 0;
+  align-self: flex-start;
+  transition: color 0.15s;
+}
+.up-remove:hover { color: #dc2626; }
